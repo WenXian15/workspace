@@ -1,0 +1,18 @@
+# Local / machine-specific overrides and secrets
+*.local
+.env
+.env.*
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+.#*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
