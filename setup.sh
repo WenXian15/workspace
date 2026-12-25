@@ -58,13 +58,14 @@ link_file() {
     local dest_dir
     dest_dir="$(dirname "$dest")"
 
-    if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then
-        log "  [skip] ${dest} (already linked)"
+    if [[ ! -s "$src" ]]; then
+        log "  [skip] ${dest} (source file is empty)"
         return
     fi
 
-    if [[ ! -s "$src" ]]; then
-        warn "source file is empty: ${src}"
+    if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then
+        log "  [skip] ${dest} (already linked)"
+        return
     fi
 
     if [[ -e "$dest" || -L "$dest" ]]; then

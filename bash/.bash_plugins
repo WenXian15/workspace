@@ -1,0 +1,15 @@
+# ~/.bash_plugins: shell integrations for optional CLI plugins/tools.
+# Sourced by ~/.bashrc. Guard each plugin with `command -v` so this file
+# stays safe on machines where a tool is not installed yet.
+
+# fzf (Ctrl-R history, Ctrl-T files, Alt-C cd)
+command -v fzf >/dev/null 2>&1 && eval "$(fzf --bash)"
+
+# zoxide (smarter cd via `z`)
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
+
+# starship (prompt)
+# command -v starship >/dev/null 2>&1 && eval "$(starship init bash)"
+
+# direnv (per-directory environment variables)
+# command -v direnv >/dev/null 2>&1 && eval "$(direnv hook bash)"
