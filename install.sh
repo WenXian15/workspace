@@ -12,7 +12,6 @@ APT_PACKAGES=(
     tar
     verilator
     gtkwave
-    # ripgrep
     # jq
     # htop
     # build-essential
@@ -79,8 +78,10 @@ mkdir -p "$LOCAL_BIN"
 # 2. Latest upstream CLI binaries (installed into ~/.local/bin)
 install_github_tarball "junegunn/fzf" "linux_${ARCH_GO}\.tar\.gz" "fzf"
 install_github_tarball "ajeetdsouza/zoxide" "${ARCH_GNU}-unknown-linux-musl\.tar\.gz" "zoxide"
+install_github_tarball "starship/starship" "starship-${ARCH_GNU}-unknown-linux-musl\.tar\.gz" "starship"
+install_github_tarball "BurntSushi/ripgrep" "${ARCH_GNU}-unknown-linux-musl\.tar\.gz" "rg"
+install_github_tarball "sharkdp/fd" "${ARCH_GNU}-unknown-linux-musl\.tar\.gz" "fd"
 # Optional extras (uncomment to include):
-# install_github_tarball "starship/starship" "starship-${ARCH_GNU}-unknown-linux-musl\.tar\.gz" "starship"
 # install_github_tarball "jesseduffield/lazygit" "Linux_${ARCH_GNU}\.tar\.gz" "lazygit"
 
 echo ""

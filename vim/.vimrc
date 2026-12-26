@@ -15,6 +15,7 @@
 set nocompatible
 filetype plugin on
 syntax enable
+packadd! matchit
 let mapleader = " "
 
 " --- Orientation (Where Am I?) ---

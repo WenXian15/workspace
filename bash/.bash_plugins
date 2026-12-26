@@ -3,13 +3,20 @@
 # stays safe on machines where a tool is not installed yet.
 
 # fzf (Ctrl-R history, Ctrl-T files, Alt-C cd)
-command -v fzf >/dev/null 2>&1 && eval "$(fzf --bash)"
+if command -v fzf >/dev/null 2>&1; then
+  if command -v fd >/dev/null 2>&1; then
+    export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix --hidden --follow --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --strip-cwd-prefix --hidden --follow --exclude .git'
+  fi
+  eval "$(fzf --bash)"
+fi
 
 # zoxide (smarter cd via `z`)
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
 
 # starship (prompt)
-# command -v starship >/dev/null 2>&1 && eval "$(starship init bash)"
+[[ "${TERM:-}" != "dumb" ]] && command -v starship >/dev/null 2>&1 && eval "$(starship init bash)"
 
 # direnv (per-directory environment variables)
 # command -v direnv >/dev/null 2>&1 && eval "$(direnv hook bash)"

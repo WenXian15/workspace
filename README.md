@@ -32,7 +32,7 @@ Edit `APT_PACKAGES` or the GitHub release entries in `install.sh`, then run:
 ./install.sh
 ```
 
-This installs base/EDA packages via `apt-get` and pulls the latest upstream CLI binaries (e.g. `fzf`, `zoxide`) directly into `~/.local/bin`. Re-run `./install.sh` anytime to update those binaries to the newest release.
+This installs base/EDA packages via `apt-get` and pulls the latest upstream CLI binaries (`fzf`, `zoxide`, `starship`, `rg`, `fd`) directly into `~/.local/bin`. Re-run `./install.sh` anytime to update those binaries to the newest release.
 
 ### 2. Setup dotfiles
 
@@ -60,3 +60,57 @@ Remove symlinks created by this repo:
 - **Empty placeholders**: `setup.sh` skips 0-byte placeholder files so they won't overwrite your existing configs before you populate them.
 - **Nested paths**: Adding files under subdirectories inside a module (e.g. `vim/.config/nvim/init.lua`) automatically creates parent directories and links them into `$HOME/.config/...`.
 - **Machine-specific / secret settings**: Keep private or host-specific settings in untracked local files (e.g. `~/.bashrc.local`, `~/.gitconfig.local`) and source/include them from your tracked dotfiles.
+
+## Shortcuts & Plugin Reference
+
+### `fzf`
+| Shortcut | Action |
+|---|---|
+| `Ctrl+R` | Fuzzy-search command history |
+| `Ctrl+T` | Fuzzy-pick file(s) and paste path at cursor (uses `fd`) |
+| `Alt+C` | Fuzzy `cd` into a subdirectory under current folder (uses `fd`) |
+| `**<Tab>` | Fuzzy completion (e.g. `vim **<Tab>`, `cd **<Tab>`, `kill -9 **<Tab>`) |
+
+Inside an `fzf` popup: `Up`/`Down` (or `Ctrl+P`/`Ctrl+N`) to move, `Tab` to multi-select, `Enter` to confirm, `Esc`/`Ctrl+C` to cancel.
+
+### `zoxide`
+| Command | Action |
+|---|---|
+| `z <part>` | Jump to highest-ranked matching directory anywhere |
+| `z <p1> <p2>` | Narrow match with multiple path segments |
+| `zi` | Open interactive `fzf` picker of frequent directories |
+| `z -` | Jump back to previous directory |
+| `z <part><Space><Tab>` | Interactive fuzzy tab-completion |
+
+### `rg` (`ripgrep`) & `fd`
+| Command | Action |
+|---|---|
+| `rg "pattern"` | Recursively search text (auto-skips `.git/`, `.gitignore`, and binary files) |
+| `rg -t verilog "pattern"` | Search Verilog/SystemVerilog files (`*.sv`, `*.svh`, `*.v`, `*.vh`) |
+| `rg -g '*.{sv,svh}' "pattern"` | Search specific extensions via glob (`!*.log` to exclude) |
+| `rg -u "pattern"` | Include `.gitignore`d files (e.g. simulation logs) |
+| `fd "name"` | Find files/dirs by name (auto-skips `.git/` and `.gitignore`) |
+| `fd -e sv -e v` | Filter by extension (repeatable); `-t f`/`-t d` for files/dirs only |
+
+### `starship` (Git Prompt Symbols)
+`!` modified · `?` untracked · `+` staged · `✘` deleted · `»` renamed · `$` stashed · `⇡`/`⇣`/`⇕` ahead/behind/diverged · `=` conflict
+
+### Bash (`.bashrc`)
+| Shortcut / Alias | Action |
+|---|---|
+| `Up` / `Down` | Cycle history matching what you already typed |
+| `?` / `?e` | Toggle / edit `~/.cheatsheet.txt` sidebar |
+| `ll` / `lt` | `ls -lh` / `ls -lhtr` |
+
+### Vim (`.vimrc`)
+| Shortcut / Command | Action |
+|---|---|
+| `<Space>1..6` / `<Space>0` | Highlight word under cursor in 6 colors / clear all |
+| `<Space><Space>` | Clear search highlight |
+| `<Space>+` | Toggle cursorline + cursorcolumn crosshair |
+| `<Space>?` | Toggle `~/.cheatsheet.txt` sidebar |
+| `<Space>a` | Switch between C/C++ source and header files |
+| `Ctrl+h/j/k/l` | Move between split windows |
+| `%` | Jump matching brackets & SV/Verilog blocks (`matchit`) |
+| `:VcsLog [file]` | Load VCS/UVM/SVA errors into Quickfix (`]q` / `[q` to navigate) |
+| `:Filter <regex>` | Open matching lines in a scratch split |
