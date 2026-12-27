@@ -54,6 +54,23 @@ Remove symlinks created by this repo:
 ./setup.sh --uninstall
 ```
 
+### 3. Air-gapped machine deployment
+
+On an **online** machine, pack the repo (excluding `.git`) and latest static binaries into one bundle:
+
+```bash
+./install.sh --pack
+```
+
+Transfer `dotfiles-offline.tar.gz` to the air-gapped machine, then run (no internet or `sudo` needed):
+
+```bash
+tar -xzf dotfiles-offline.tar.gz -C ~
+~/workspace/install.sh --offline
+~/workspace/setup.sh
+exec bash
+```
+
 ## Notes
 
 - **Backups**: Any existing file in `$HOME` that would be replaced by `setup.sh` is moved to `~/.dotfiles-backup/<timestamp>/`.

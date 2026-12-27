@@ -1,3 +1,7 @@
+# Offline air-gap bundles (never commit compiled binaries)
+offline-bins/
+dotfiles-offline.tar.gz
+
 # Local / machine-specific overrides and secrets
 *.local
 .env
