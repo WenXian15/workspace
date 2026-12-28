@@ -30,7 +30,7 @@ set backspace=indent,eol,start
 
 set cursorline cursorcolumn
 function! s:ApplyHighlights()
-  highlight CursorLine   cterm=NONE ctermbg=239 guibg=#4e4e4e
+  highlight CursorLine   cterm=underline ctermbg=NONE gui=underline guibg=NONE
   highlight CursorColumn cterm=NONE ctermbg=239 guibg=#4e4e4e
   highlight HiColor1 ctermbg=Yellow  ctermfg=Black guibg=#f9e2af guifg=#000000
   highlight HiColor2 ctermbg=Cyan    ctermfg=Black guibg=#89dceb guifg=#000000

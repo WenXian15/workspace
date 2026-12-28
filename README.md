@@ -32,7 +32,7 @@ Edit `APT_PACKAGES` or the GitHub release entries in `install.sh`, then run:
 ./install.sh
 ```
 
-This installs base/EDA packages via `apt-get` and pulls the latest upstream CLI binaries (`fzf`, `zoxide`, `starship`, `rg`, `fd`) directly into `~/.local/bin`. Re-run `./install.sh` anytime to update those binaries to the newest release.
+This installs base/EDA packages via `apt-get`, pulls the latest upstream CLI binaries (`fzf`, `zoxide`, `starship`, `rg`, `fd`) into `~/.local/bin`, and installs Vim plugins (`vim-fugitive`) into `~/.vim/pack/plugins/start/`. Re-run `./install.sh` anytime to update them to the newest release.
 
 ### 2. Setup dotfiles
 
@@ -131,3 +131,12 @@ Inside an `fzf` popup: `Up`/`Down` (or `Ctrl+P`/`Ctrl+N`) to move, `Tab` to mult
 | `%` | Jump matching brackets & SV/Verilog blocks (`matchit`) |
 | `:VcsLog [file]` | Load VCS/UVM/SVA errors into Quickfix (`]q` / `[q` to navigate) |
 | `:Filter <regex>` | Open matching lines in a scratch split |
+
+### `vim-fugitive` (Git inside Vim)
+| Command | Action |
+|---|---|
+| `:Gvdiffsplit [ref]` | Side-by-side diff vs. index or `[ref]` (`HEAD`, `HEAD~1`, `main`); `]c`/`[c` hunks, `do`/`dp` pull/push |
+| `:Git blame` | Synchronized blame gutter (`Enter` opens commit, `~` re-blames parent commit, `q` closes) |
+| `:0Gclog` | Load current file's commit history into Quickfix (`]q` / `[q` to step through; Visual `:'<,'>Gclog` for selected lines) |
+| `:Gedit <ref>:%` | Open file as it existed at `<ref>` (e.g. `HEAD~1:%`) |
+| `:Git` | Git status split (`s` stage, `u` unstage, `=` diff, `cc` commit, `q` close) |
