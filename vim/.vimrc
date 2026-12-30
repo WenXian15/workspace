@@ -24,6 +24,7 @@ set t_Co=256
 silent! colorscheme desert
 
 set number scrolloff=5 sidescrolloff=5 showmatch
+set laststatus=2
 set hidden wildmenu wildmode=longest:full,full
 set splitright splitbelow mouse=a
 set backspace=indent,eol,start
